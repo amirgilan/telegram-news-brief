@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="96" height="96" viewBox="0 0 96 96">
+  <title>Telegram News Brief logo</title>
+  <rect x="3" y="3" width="90" height="90" rx="26" fill="#13233c"/>
+  <path d="M25 25h34a7 7 0 0 1 7 7v26a7 7 0 0 1-7 7H40L26 75V65h-1a7 7 0 0 1-7-7V32a7 7 0 0 1 7-7Z" fill="#eaf4ff"/>
+  <path d="M29 36h23M29 45h18M29 54h10" stroke="#2462ae" stroke-width="4" stroke-linecap="round"/>
+  <circle cx="66" cy="59" r="16" fill="#65e5bd" stroke="#13233c" stroke-width="4"/>
+  <path d="m60 59 4 4 8-9" fill="none" stroke="#13233c" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>

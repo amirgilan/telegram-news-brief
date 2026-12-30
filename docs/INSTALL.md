@@ -1,4 +1,4 @@
-# Install TopicBrief on your own server
+# Install Telegram News Brief on your own server
 
 ## 1. Create your Telegram bot and channel
 
@@ -35,8 +35,8 @@ Use a fresh Ubuntu server with systemd, sudo access and outbound HTTPS. Connect 
 ```bash
 sudo apt-get update
 sudo apt-get install -y git python3
-git clone --branch v0.2.0 --depth 1 https://github.com/amirgilan/topicbrief.git
-cd topicbrief
+git clone --branch v0.2.1 --depth 1 https://github.com/amirgilan/telegram-news-brief.git
+cd telegram-news-brief
 sudo bash runtime/install-profile.sh
 ```
 

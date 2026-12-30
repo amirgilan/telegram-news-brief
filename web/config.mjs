@@ -15,7 +15,7 @@ function sources(raw) {
 }
 
 export function buildPlan(form) {
-  const name = match((form.name ?? "TopicBrief").trim(), /^[^\u0000-\u001f]{1,100}$/, "Enter a project name.");
+  const name = match((form.name ?? "Telegram News Brief").trim(), /^[^\u0000-\u001f]{1,100}$/, "Enter a project name.");
   const topic = match(form.topic.trim(), /^[^\u0000-\u001f]{1,120}$/, "Enter a topic.");
   const language = match(form.language.trim(), /^[\p{L}\p{M} -]{2,48}$/u, "Enter a language name.");
   const channel = match(form.channel.trim(), /^(?:@[A-Za-z][A-Za-z0-9_]{4,31}|-100[0-9]{6,16})$/, "Enter a channel username or a -100… channel ID.");

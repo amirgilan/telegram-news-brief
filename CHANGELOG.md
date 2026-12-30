@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.2.1
+
+- Renamed the public project to Telegram News Brief.
+- Added a workflow animation, setup screenshot, and CI checks.
+- Clarified source compatibility and refreshed the Ubuntu quick start.
+
 ## 0.2.0
 
 - Added an interactive server installer that collects a named profile and hidden credentials.

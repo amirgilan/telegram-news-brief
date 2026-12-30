@@ -1,4 +1,4 @@
-"""Collect a TopicBrief profile in the server terminal."""
+"""Collect a Telegram News Brief profile in the server terminal."""
 import getpass
 import json
 import os
@@ -24,9 +24,9 @@ def urls(label):
 def main(output):
     if not sys.stdin.isatty():
         raise ValueError("Run setup in an interactive terminal.")
-    print("TopicBrief setup · Create the bot and channel first. See docs/INSTALL.md.")
+    print("Telegram News Brief setup · Create the bot and channel first. See docs/INSTALL.md.")
     data = {
-        "name": ask("Project name", "TopicBrief"),
+        "name": ask("Project name", "Telegram News Brief"),
         "token": getpass.getpass("Telegram bot token: ").strip(),
         "channel": ask("Channel @username or numeric ID"),
         "owner": ask("Your numeric Telegram user ID"),

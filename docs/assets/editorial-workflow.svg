@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="1040" height="340" viewBox="0 0 1040 340" role="img" aria-labelledby="title description">
-  <title id="title">TopicBrief editorial workflow</title>
-  <desc id="description">TopicBrief reads your sources, sends a draft to your private Telegram chat and publishes approved drafts to your channel.</desc>
+  <title id="title">Telegram News Brief editorial workflow</title>
+  <desc id="description">Telegram News Brief reads your sources, sends a draft to your private Telegram chat and publishes approved drafts to your channel.</desc>
   <defs>
     <linearGradient id="background" x2="1" y2="1">
       <stop stop-color="#0b1628"/>
@@ -9,8 +9,8 @@
   </defs>
   <rect width="1040" height="340" rx="26" fill="url(#background)"/>
   <g font-family="system-ui, sans-serif">
-    <text x="54" y="58" fill="#68e3cf" font-size="21" font-weight="700">TopicBrief</text>
-    <text x="54" y="116" fill="#f3f8ff" font-size="43" font-weight="700">From RSS to Telegram</text>
+    <text x="54" y="58" fill="#68e3cf" font-size="21" font-weight="700">Telegram News Brief</text>
+    <text x="54" y="116" fill="#f3f8ff" font-size="43" font-weight="700">From your sources to Telegram</text>
     <text x="56" y="151" fill="#b9cddd" font-size="19">Review each draft privately before it reaches your channel.</text>
     <g fill="#132a42" stroke="#315675">
       <rect x="54" y="194" width="268" height="100" rx="14"/>

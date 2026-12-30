@@ -1,43 +1,53 @@
-# TopicBrief · Self-hosted Telegram news bot
+<div align="center">
+  <img src="docs/assets/news-brief-logo.svg" width="96" alt="Telegram News Brief logo">
+  <h1>Telegram News Brief</h1>
+  <p><strong>A self-hosted Telegram news bot with private editorial approval.</strong></p>
+  <p>
+    <a href="https://github.com/amirgilan/telegram-news-brief/releases/latest"><img alt="Latest release" src="https://img.shields.io/github/v/release/amirgilan/telegram-news-brief"></a>
+    <a href="https://github.com/amirgilan/telegram-news-brief/actions/workflows/ci.yml"><img alt="CI status" src="https://github.com/amirgilan/telegram-news-brief/actions/workflows/ci.yml/badge.svg"></a>
+    <a href="https://github.com/amirgilan/telegram-news-brief/graphs/contributors"><img alt="Contributors" src="https://img.shields.io/github/contributors/amirgilan/telegram-news-brief"></a>
+    <a href="https://github.com/amirgilan/telegram-news-brief/stargazers"><img alt="GitHub stars" src="https://img.shields.io/github/stars/amirgilan/telegram-news-brief"></a>
+    <a href="docs/INSTALL.md#2-connect-and-install"><img alt="Ubuntu guided installer" src="https://img.shields.io/badge/Ubuntu-guided%20installer-e95420"></a>
+  </p>
+  <p><a href="#how-it-works">How it works</a> · <a href="#why-telegram-news-brief">Why Telegram News Brief?</a> · <a href="#getting-started">Getting started</a> · <a href="#screenshots">Screenshots</a> · <a href="#get-involved">Get involved</a></p>
+</div>
 
-Turn RSS feeds and public article listings into a curated Telegram channel. TopicBrief finds recent articles on your topic, drafts summaries with Gemini, and sends them to your private Telegram chat. You decide what gets published.
-
-[**Install on Ubuntu**](docs/INSTALL.md) · [Architecture and recovery](docs/ARCHITECTURE.md) · [Download v0.2.0](https://github.com/amirgilan/topicbrief/archive/refs/tags/v0.2.0.zip)
-
-![TopicBrief workflow: sources to private Telegram preview to approved channel post](docs/assets/editorial-workflow.svg)
-
-## Install on your server
-
-**You’ll need** an Ubuntu server with sudo access, a Telegram bot created through BotFather, a channel where that bot can post, and a Gemini API key. The [beginner’s guide](docs/INSTALL.md#1-create-your-telegram-bot-and-channel) walks through creating each one and finding your Telegram IDs.
-
-Run this on the Ubuntu server:
-
-```bash
-sudo apt-get update && sudo apt-get install -y git python3
-git clone --branch v0.2.0 --depth 1 https://github.com/amirgilan/topicbrief.git
-cd topicbrief
-sudo bash runtime/install-profile.sh
-```
-
-The automated installer asks for your project name, Telegram settings, Gemini key, and source URLs. It installs the runtime, saves the private configuration, and starts the systemd service. Token and API-key prompts hide your input.
-
-**First post:** send `/start` and `/scan` in your bot’s private chat, then select **Publish** on a preview. Use a source with a recent item for this first check.
+Run a news channel about a topic you care about. Choose public news and educational sources, let Gemini draft a brief, and approve it in a private Telegram chat before it goes to your channel.
 
 ## How it works
 
-| Step | What TopicBrief does |
-| --- | --- |
-| Collect | Reads RSS, Atom, and supported public listings from separate news and education groups. |
-| Select | Looks for recent articles and applies your optional keywords. |
-| Draft | Uses Gemini to summarize a matching article in your chosen language. |
-| Review | Sends the draft and source link to your private Telegram chat. |
-| Publish | Copies the preview to your channel after you approve it. |
+![Animated workflow: sources, Gemini draft, private approval, Telegram channel](docs/assets/editorial-workflow.gif)
 
-**Example:** For a clinical research roundup, add research updates as news sources and public teaching resources as education sources. Start with one recent feed, verify the first post, then expand your source list.
+The review service reads public HTTPS RSS and Atom feeds and supported article listing pages. An RSS feed is optional. Listings need recognizable, dated article entries. Login-only pages, paywalls, and sites that require JavaScript rendering may need a public publisher feed or another supported listing. [Read the architecture and recovery guide](docs/ARCHITECTURE.md).
 
-## Documentation
+## Why Telegram News Brief?
 
-- [Installation and Telegram setup](docs/INSTALL.md)
-- [Architecture, service files, and backup and recovery](docs/ARCHITECTURE.md)
-- [Optional NotebookLM audio workflow](docs/INSTALL.md#4-optional-notebooklm-audio)
-- [Changelog](CHANGELOG.md)
+- **Pick your sources.** Use separate news and education groups for a topic such as clinical research or enterprise hardware.
+- **Review before publishing.** Drafts arrive privately with **Publish** and **Reject** controls.
+- **Use your own server.** The guided Ubuntu installer collects your settings, installs dependencies, and starts the systemd service.
+- **Choose a summary language.** Set it during installation. [Optional NotebookLM audio](docs/INSTALL.md#4-optional-notebooklm-audio) supports English and Persian.
+
+## Getting started
+
+Create a Telegram bot, give it posting permission in your channel, and obtain a Gemini API key. [The step-by-step guide](docs/INSTALL.md#1-create-your-telegram-bot-and-channel) shows how to do all three.
+
+On your Ubuntu server:
+
+```bash
+sudo apt-get update && sudo apt-get install -y git python3
+git clone --branch v0.2.1 --depth 1 https://github.com/amirgilan/telegram-news-brief.git
+cd telegram-news-brief
+sudo bash runtime/install-profile.sh
+```
+
+The installer prompts for your settings and hides token and API-key input. Then send `/start` and `/scan` in your bot's private chat. Approve a preview to publish your first post.
+
+## Screenshots
+
+**Browser setup wizard.** An optional alternative to terminal setup. Configure your news and education sources and export a private installation profile.
+
+[![Telegram News Brief setup wizard showing source and editorial settings](docs/assets/setup-wizard.png)](docs/INSTALL.md#2-connect-and-install)
+
+## Get involved
+
+[Report an issue or suggest an improvement](https://github.com/amirgilan/telegram-news-brief/issues) · [Contributing guide](CONTRIBUTING.md) · [Security reporting](SECURITY.md) · [Changelog](CHANGELOG.md)

@@ -1,0 +1,12 @@
+name: CI
+on: [push, pull_request]
+permissions:
+  contents: read
+jobs:
+  checks:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: node --test tests/*.mjs
+      - run: python3 -m compileall -q runtime
+      - run: find runtime -name '*.sh' -print0 | xargs -0 -n1 bash -n

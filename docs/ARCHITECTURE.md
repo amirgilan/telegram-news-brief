@@ -1,4 +1,4 @@
-# TopicBrief architecture
+# Telegram News Brief architecture
 
 ```mermaid
 flowchart LR

@@ -17,7 +17,7 @@ def prepare(data, output):
     if not isinstance(data, dict):
         raise ValueError("Expected a configuration object")
     data = dict(data)
-    data.setdefault("name", "TopicBrief")
+    data.setdefault("name", "Telegram News Brief")
     data.setdefault("gemini_model", "gemini-3.5-flash-lite")
     name = check_name(data["name"])
 
