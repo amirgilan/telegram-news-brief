@@ -35,8 +35,7 @@ Use a fresh Ubuntu server with systemd, sudo access and outbound HTTPS. Connect 
 ```bash
 sudo apt-get update
 sudo apt-get install -y git python3
-read -r -p 'TopicBrief Git clone URL: ' repo_url
-git clone "$repo_url" topicbrief
+git clone --branch v0.2.0 --depth 1 https://github.com/amirgilan/topicbrief.git
 cd topicbrief
 sudo bash runtime/install-profile.sh
 ```
@@ -54,4 +53,6 @@ The optional browser wizard can export the same private profile. Run `python3 -m
 3. Send `/scan`. A matching recent article appears with **Publish** and **Reject** buttons. Approve a preview, then confirm it reached the destination channel. Use `sudo journalctl -u topicbrief-review -f` to diagnose problems.
 4. If there is no preview, check the feed URL, publication date and keywords. Check that your numeric user ID is correct, the bot can post, and the Gemini model and key are available. Run only one poller per token.
 
-NotebookLM is optional. If enabled, run `ssh -L 5905:127.0.0.1:5905 your-user@your-server` on your computer, then run `sudo /opt/topicbrief/login.sh` on the server. Connect your VNC client to `127.0.0.1:5905`, log in with a dedicated account, close Chromium and confirm login in the SSH session. In the bot, send `/nlm en https://publisher.example/article` or use `fa` for Persian. Review the private audio before publishing.
+## 4. Optional NotebookLM audio
+
+If enabled, run `ssh -L 5905:127.0.0.1:5905 your-user@your-server` on your computer, then run `sudo /opt/topicbrief/login.sh` on the server. Connect your VNC client to `127.0.0.1:5905`, log in with a dedicated account, close Chromium and confirm login in the SSH session. In the bot, send `/nlm en https://publisher.example/article` or use `fa` for Persian. Review the private audio before publishing.
