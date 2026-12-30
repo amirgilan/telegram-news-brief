@@ -1,0 +1,14 @@
+.DS_Store
+__pycache__/
+*.pyc
+.venv/
+.env
+*.env
+*private*.json
+config.json
+review.json
+data/
+
+# Local Finder metadata and workspace notes
+Icon?
+AI-HISTORY.md

@@ -1,0 +1,21 @@
+[Unit]
+Description=TopicBrief approval queue and Telegram bridge
+Wants=network-online.target
+After=network-online.target
+
+[Service]
+User=topicbrief
+SupplementaryGroups=topicbrief-bridge
+Environment=NEWS_DATA_DIR=/var/lib/topicbrief
+Environment=TOPICBRIEF_BRIDGE_DIR=/var/lib/topicbrief-bridge
+EnvironmentFile=/etc/topicbrief.env
+ExecStart=/opt/topicbrief/.venv/bin/python /opt/topicbrief/src/topicbrief_review.py
+Restart=on-failure
+NoNewPrivileges=yes
+PrivateTmp=yes
+ProtectSystem=strict
+InaccessiblePaths=-/var/lib/topicbrief-browser
+ReadWritePaths=/var/lib/topicbrief /var/lib/topicbrief-bridge/in
+
+[Install]
+WantedBy=multi-user.target

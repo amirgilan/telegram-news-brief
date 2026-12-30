@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; connect-src 'none'; form-action 'none'; object-src 'none'; base-uri 'none'">
+<title>P02 Phase 2 | Bot setup</title>
+<link rel="stylesheet" href="./style.css">
+<script type="module" src="./setup.mjs"></script>
+</head>
+<body>
+<main>
+<header><div class="eyebrow">P02 / PHASE 2 <span>v0.1.0</span></div>
+<h1>Set up your personal news bot</h1>
+<p>Choose what to read, review briefs privately, and publish to your Telegram channel. The bot runs on your Ubuntu server.</p></header>
+<form id="setup" autocomplete="off">
+<fieldset><legend>01 · Editorial settings</legend>
+<label>Project name <input id="name" maxlength="100" value="TopicBrief"></label>
+<div class="pair"><label>Topic <input id="topic" required maxlength="120" placeholder="Enterprise hardware"></label>
+<label>Summary language <input id="language" required maxlength="48" value="English"></label></div>
+<label>Keywords <small>Comma-separated. Leave blank to accept all stories from your sources.</small><input id="keywords" maxlength="500" placeholder="GPU, server firmware, NVMe"></label>
+<div class="pair"><label>RSS and Atom feeds <textarea id="feeds" rows="3" placeholder="https://publisher.example/feed.xml"></textarea></label>
+<label>Public news listing pages <textarea id="pages" rows="3" placeholder="https://publisher.example/news/"></textarea></label></div>
+<small>Enter one HTTPS URL per line. Add at least one source.</small>
+<div class="pair"><label>Educational RSS and Atom feeds <textarea id="education_feeds" rows="3"></textarea></label>
+<label>Educational listing pages <textarea id="education_pages" rows="3"></textarea></label></div>
+</fieldset>
+<fieldset><legend>02 · Telegram and Gemini</legend>
+<p>Open <a href="https://t.me/BotFather" target="_blank" rel="noopener noreferrer">BotFather</a>, send <code>/newbot</code>, and copy the token. Create a channel, give the bot permission to post, then start a private chat with the bot.</p>
+<label>Telegram bot token <input id="token" type="password" required maxlength="160" spellcheck="false"></label>
+<div class="pair"><label>Channel username or numeric ID <input id="channel" required placeholder="@your_channel"></label>
+<label>Owner’s numeric Telegram user ID <input id="owner" inputmode="numeric" required placeholder="123456789"></label></div>
+<label>Gemini API key <input id="gemini" type="password" required maxlength="300" spellcheck="false"></label>
+<small>Create a key in <a href="https://aistudio.google.com/apikey" target="_blank" rel="noopener noreferrer">Google AI Studio</a>. The bot uses it to summarize items before private review.</small>
+</fieldset>
+<fieldset><legend>03 · Ubuntu connection</legend>
+<div class="pair"><label>SSH host or IPv4 address <input id="host" required placeholder="server.example.com"></label>
+<label>SSH port <input id="port" type="number" min="1" max="65535" value="22" required></label></div>
+<label>SSH username <input id="sshUser" required placeholder="ubuntu"></label>
+<label>SSH public key <small>Optional. Paste the single line from your .pub file. Your private key stays on your computer.</small><textarea id="publicKey" rows="2"></textarea></label>
+<label class="checkbox"><input id="notebook" type="checkbox"> Install the optional NotebookLM audio worker</label>
+</fieldset>
+<div class="actions"><button type="submit">Prepare installation</button></div>
+<p id="error" role="alert"></p>
+</form>
+<section id="result" hidden aria-live="polite">
+<h2>Your installation plan</h2>
+<p>Download the private configuration, then run the commands from the Phase 2 project folder. Keep the download outside Git.</p>
+<button id="download" type="button">Download private configuration</button>
+<h3>Connect and install</h3><pre id="commands"></pre>
+<div id="audio" hidden><h3>Enable NotebookLM</h3><pre id="audio-command"></pre><p>Open VNC at 127.0.0.1:5905 while the SSH tunnel is open. Sign in using a dedicated Google account, close Chromium, then confirm the login in the shell.</p></div>
+<div id="key" hidden><h3>Authorize your public key</h3><p>Using the provider’s console, add this public key as one new line in the deployment user’s <code>~/.ssh/authorized_keys</code>. Keep existing keys. Verify the host fingerprint with your provider on first connection.</p><pre id="key-text"></pre></div>
+</section>
+<footer>Configuration stays in this browser until you download it. The setup page makes no API or SSH requests.</footer>
+</main>
+</body>
+</html>

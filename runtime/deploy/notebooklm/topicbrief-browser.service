@@ -1,0 +1,22 @@
+[Unit]
+Description=TopicBrief NotebookLM browser worker
+Wants=network-online.target
+After=network-online.target
+
+[Service]
+User=topicbrief-browser
+SupplementaryGroups=topicbrief-bridge
+Environment=HOME=/var/lib/topicbrief-browser
+Environment=PLAYWRIGHT_BROWSERS_PATH=/opt/topicbrief/browsers
+Environment=TOPICBRIEF_BROWSER_HOME=/var/lib/topicbrief-browser
+Environment=TOPICBRIEF_BRIDGE_DIR=/var/lib/topicbrief-bridge
+ExecStart=/opt/topicbrief/.venv/bin/python /opt/topicbrief/src/nlm_worker.py
+Restart=on-failure
+NoNewPrivileges=yes
+PrivateTmp=yes
+ProtectSystem=strict
+InaccessiblePaths=/var/lib/topicbrief
+ReadWritePaths=/var/lib/topicbrief-browser /var/lib/topicbrief-bridge/out
+
+[Install]
+WantedBy=multi-user.target
