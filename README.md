@@ -10,7 +10,7 @@
     <a href="https://github.com/amirgilan/telegram-news-brief/stargazers"><img alt="GitHub stars" src="https://img.shields.io/github/stars/amirgilan/telegram-news-brief"></a>
     <a href="docs/INSTALL.md#2-connect-and-install"><img alt="Ubuntu guided installer" src="https://img.shields.io/badge/Ubuntu-guided%20installer-e95420"></a>
   </p>
-  <p><a href="#how-it-works">How it works</a> · <a href="#why-telegram-news-brief">Why Telegram News Brief?</a> · <a href="#getting-started">Getting started</a> · <a href="#docker-compose">Docker Compose</a> · <a href="#screenshots">Screenshots</a> · <a href="#get-involved">Get involved</a></p>
+  <p><a href="#how-it-works">How it works</a> · <a href="#why-telegram-news-brief">Why Telegram News Brief?</a> · <a href="#getting-started">Getting started</a> · <a href="https://github.com/amirgilan/telegram-news-brief/wiki">Wiki</a> · <a href="#docker-compose">Docker Compose</a> · <a href="#screenshots">Screenshots</a> · <a href="#get-involved">Get involved</a></p>
 </div>
 
 Run a news channel about a topic you care about. Choose public news and educational sources, let Gemini draft a brief, and approve it in a private Telegram chat before it goes to your channel.
