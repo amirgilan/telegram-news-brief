@@ -4,6 +4,7 @@
   <p><strong>A self-hosted Telegram news bot with private editorial approval.</strong></p>
   <p>
     <a href="https://github.com/amirgilan/telegram-news-brief/releases/latest"><img alt="Latest release" src="https://img.shields.io/github/v/release/amirgilan/telegram-news-brief"></a>
+    <a href="LICENSE"><img alt="License: Apache 2.0" src="https://img.shields.io/badge/license-Apache%202.0-blue"></a>
     <a href="https://github.com/amirgilan/telegram-news-brief/actions/workflows/ci.yml"><img alt="CI status" src="https://github.com/amirgilan/telegram-news-brief/actions/workflows/ci.yml/badge.svg"></a>
     <a href="https://github.com/amirgilan/telegram-news-brief/graphs/contributors"><img alt="Contributors" src="https://img.shields.io/github/contributors/amirgilan/telegram-news-brief"></a>
     <a href="https://github.com/amirgilan/telegram-news-brief/stargazers"><img alt="GitHub stars" src="https://img.shields.io/github/stars/amirgilan/telegram-news-brief"></a>
