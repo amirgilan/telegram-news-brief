@@ -62,7 +62,7 @@ def prepare(data, output):
             stream.write(text)
 
     write("config.json", json.dumps({
-        "TOPICBRIEF_NAME": name, "TELEGRAM_BOT_TOKEN": token, "GEMINI_API_KEY": gemini, "GEMINI_MODEL": model,
+        "TOPICBRIEF_NAME": name, "TELEGRAM_CHAT_ID": channel, "TOPICBRIEF_OWNER_ID": owner, "TELEGRAM_BOT_TOKEN": token, "GEMINI_API_KEY": gemini, "GEMINI_MODEL": model,
         "NEWS_TOPIC": topic, "NEWS_KEYWORDS": keywords, "NEWS_SUMMARY_LANGUAGE": language,
     }, ensure_ascii=False))
     write("sources.json", json.dumps(sources))

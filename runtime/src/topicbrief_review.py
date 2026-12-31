@@ -12,10 +12,13 @@ import news
 
 def main():
     state_dir = Path(os.environ["NEWS_DATA_DIR"])
-    config = json.loads((state_dir / "config.json").read_text())
+    profile = state_dir / "config.json"
+    if not profile.is_file():
+        raise SystemExit("No bot profile found. Complete the setup before starting the worker.")
+    config = json.loads(profile.read_text())
     token = config["TELEGRAM_BOT_TOKEN"]
-    channel = os.environ["TELEGRAM_CHAT_ID"]
-    owner = int(os.environ["TOPICBRIEF_OWNER_ID"])
+    channel = os.environ.get("TELEGRAM_CHAT_ID") or config["TELEGRAM_CHAT_ID"]
+    owner = int(os.environ.get("TOPICBRIEF_OWNER_ID") or config["TOPICBRIEF_OWNER_ID"])
     shared = Path(os.getenv("TOPICBRIEF_BRIDGE_DIR", "/var/lib/dcnlm-bridge"))
     state_path = state_dir / "review.json"
     state = news.load(state_path)
@@ -25,6 +28,7 @@ def main():
     for key in ("NEWS_TOPIC", "NEWS_KEYWORDS", "NEWS_SUMMARY_LANGUAGE", "GEMINI_MODEL"):
         if key in config:
             os.environ.setdefault(key, config[key])
+    os.umask(0o077)
     notebook_enabled = os.getenv("TOPICBRIEF_NOTEBOOKLM", "1") == "1"
 
     def save():

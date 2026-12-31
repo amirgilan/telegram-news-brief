@@ -1,0 +1,12 @@
+services:
+  bot:
+    build: .
+    environment:
+      NEWS_DATA_DIR: /state
+      TOPICBRIEF_NOTEBOOKLM: "0"
+    volumes:
+      - bot-state:/state
+    restart: unless-stopped
+
+volumes:
+  bot-state:
