@@ -48,6 +48,10 @@ The installer prompts for your settings and hides token and API-key input. Then 
 
 [![Telegram News Brief setup wizard showing source and editorial settings](docs/assets/setup-wizard.png)](docs/INSTALL.md#2-connect-and-install)
 
+## Project origin
+
+This project started as a personal effort to keep up with news and learning resources I cared about. I built it with the help of OpenAI Codex, which assisted with writing the code and documentation.
+
 ## Get involved
 
 [Report an issue or suggest an improvement](https://github.com/amirgilan/telegram-news-brief/issues) · [Contributing guide](CONTRIBUTING.md) · [Security reporting](SECURITY.md) · [Changelog](CHANGELOG.md)
